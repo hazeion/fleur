@@ -29,3 +29,24 @@ test("packing excludes host Python caches while retaining runtime sources and ge
     expect(Buffer.from(Bun.gunzipSync(await readFile(archive))).includes(Buffer.from(marker))).toBe(false);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test("every third-party package the shipped sources import is a declared runtime dependency", async () => {
+  // A registry install supplies dependencies only. A package the shipped code
+  // imports from devDependencies resolves in this checkout and nowhere else.
+  const repository = resolve(import.meta.dir, "../..");
+  const declared = new Set(Object.keys(release.dependencies));
+  const imported = new Map<string, string>();
+  const transpilers = { ts: new Bun.Transpiler({ loader: "ts" }), tsx: new Bun.Transpiler({ loader: "tsx" }) };
+  for (const root of ["bin", "src"]) {
+    for await (const path of new Bun.Glob("**/*.{ts,tsx}").scan({ cwd: join(repository, root) })) {
+      const file = `${root}/${path}`;
+      for (const { path: specifier } of transpilers[file.endsWith(".tsx") ? "tsx" : "ts"].scanImports((await readFile(join(repository, file), "utf8")).replace(/^#!.*/, ""))) {
+        if (/^(\.|\/|node:|bun(:|$))/.test(specifier)) continue;
+        const [scope, name] = specifier.split("/");
+        imported.set(scope!.startsWith("@") ? `${scope}/${name}` : scope!, file);
+      }
+    }
+  }
+  expect(imported.size).toBeGreaterThan(0);
+  expect([...imported].filter(([name]) => !declared.has(name)).map(([name, file]) => `${name} (${file})`)).toEqual([]);
+});

@@ -39,8 +39,7 @@
     "@playwright/test": "1.64.0",
     "@types/bun": "1.4.3",
     "oxlint": "1.87.0",
-    "typescript": "7.0.2",
-    "vite": "8.3.4"
+    "typescript": "7.0.2"
   },
   "dependencies": {
     "@tailwindcss/oxide": "4.3.3",
@@ -48,6 +47,7 @@
     "preact-render-to-string": "6.8.0",
     "rolldown": "1.2.15",
     "tailwindcss": "4.3.3",
+    "vite": "8.3.4",
     "zod": "4.6.7"
   },
   "exports": {

@@ -1,6 +1,6 @@
 # Fleur v1 specification
 
-Approved after live human review under [Assemble and review the build-ready Fleur v1 specification](https://github.com/hazeion/fleur/issues/12). This specification defines Fleur's first implementation and its acceptance gates. Approval does not authorize implementation, claim that a runtime exists, or report unexecuted compatibility checks as passes. The mandatory initial compatibility gate must pass before dependent implementation proceeds.
+Approved after live human review under [Assemble and review the build-ready Fleur v1 specification](https://github.com/hazeion/fleur/issues/12). This is the technical baseline for Fleur's first implementation. Read the [roadmap](ROADMAP.md) for current scope and phase order. Existing technical and compatibility gates apply unless explicitly amended. Support claims require executed evidence.
 
 ## Product and scope
 
@@ -8,11 +8,15 @@ Fleur prepares a predictable environment for an existing coding agent to build a
 
 Use TypeScript, Bun, Preact, Vite, Tailwind and PostgreSQL. Server functions and components are the default; explicitly admitted client islands handle interaction, browser APIs and local state. Docker manages development PostgreSQL and restricted application execution. Production uses the same execution boundary against separately configured PostgreSQL; it does not provision a production database container.
 
-Authentication, hosted deployment, Windows, arbitrary application packages, application-authored stylesheets, external writes/payments/email, agent orchestration and workout coaching/social/analytics features are outside v1. Approved external data retrieval and CDN presentation assets are in scope.
+The v1 baseline supports approved external data retrieval and CDN presentation assets. [Phase 4](ROADMAP.md#scope-changes) brings authentication, hosted deployment, project-approved packages, local CSS and controlled external writes into product scope. Windows, unrestricted package installation, agent orchestration and workout coaching/social/analytics features remain outside scope.
 
 ## Decision authority
 
-The agreed scope and linked resolution comments are authoritative. This specification supplies technical detail without changing their observable behavior. The following later agreements explicitly revise earlier ones:
+The [roadmap precedence rules](ROADMAP.md#which-document-governs-a-change) govern current work. Where the roadmap explicitly changes scope, the earlier scope, issue resolutions and prohibitions in this document describe the prior contract. They cannot block implementation of that change. Keep enforcing the supported contract for each pinned release. Update affected clauses, acceptance tests and guidance as the new behavior lands.
+
+For setup and compatibility, follow the [Phase 1 plan](PHASE-1.md) and [turnkey install decisions](https://github.com/hazeion/fleur/issues/160). They replace the original unscoped entry point outside projects. Check qualification evidence before expanding support. Use the [README](../../README.md) for current invocation instructions.
+
+The following agreements revised the original baseline. They continue to govern unchanged details.
 
 - [Application surface](https://github.com/hazeion/fleur/issues/6#issuecomment-6140495358) replaces the blanket server network ban and client-only page assumption in [application contracts](https://github.com/hazeion/fleur/issues/4#issuecomment-6138339319).
 - [Rendering and runtime boundary](https://github.com/hazeion/fleur/issues/21#issuecomment-6142339814) retains Bun/Preact, adds production Docker isolation, and defines the supported grant trust boundary. It revises the Bun-plus-PostgreSQL-only prerequisite in [lifecycle](https://github.com/hazeion/fleur/issues/9#issuecomment-6141277739).
@@ -23,6 +27,8 @@ The agreed scope and linked resolution comments are authoritative. This specific
 Other governing resolutions: [setup](https://github.com/hazeion/fleur/issues/5#issuecomment-6138727595), [compatibility](https://github.com/hazeion/fleur/issues/16#issuecomment-6136471253), [migrations](https://github.com/hazeion/fleur/issues/7#issuecomment-6140996588), [reactivity](https://github.com/hazeion/fleur/issues/8#issuecomment-6141104247), [commands](https://github.com/hazeion/fleur/issues/10#issuecomment-6141388129), and [documentation](https://github.com/hazeion/fleur/issues/18#issuecomment-6142126729).
 
 ## Project layout and approved imports
+
+The fixed list here and the styling rules below describe the baseline. [Phase 4](ROADMAP.md#scope-changes) extends both through project-approved, pinned imports and local stylesheets.
 
 ```text
 client/                 Browser-safe interactive islands
@@ -232,6 +238,8 @@ Count each active logical query key, including server-region dependencies, towar
 External retrieval is not a database subscription. Cache validated external results/failures per view epoch, retrieval name and canonical inputs. Database-driven rerenders reuse those entries. New inputs, first load or explicit external refresh obtain a new result. Do not present a cached failure as empty success. Navigation/new view has its own initial load; no cross-user/global secret-bearing cache is implied.
 
 ## External server capability
+
+This section governs retrieval. [Phase 4](ROADMAP.md#scope-changes) adds controlled external writes as a separate capability. Preserve retrieval's read-only semantics and the database transaction boundary.
 
 Define retrieval contracts with the same mandatory validated input/output convention as other operations. Register a server-only retrieval handler receiving a Fleur-owned `external` capability. Database queries/mutations do not receive this network authority. Retrieval cannot perform database writes. Saving retrieved data uses a subsequent atomic mutation which revalidates and applies business rules; data returned through the browser is never trusted merely because it originated on the server.
 
@@ -452,7 +460,7 @@ Version floors amendment ([map](https://github.com/hazeion/fleur/issues/124)):
 
 ## Setup and compatibility
 
-Entry is `bunx fleur`, with Bun installed beforehand. The package executable must actually run through Bun without hidden Node; merely using bunx on a Node shebang is insufficient. Each release declares its Bun version floor in package `engines.bun` as `>=X.Y.Z`; the CLI validates that form before comparing and refuses an older, pre-release or unparseable invoking Bun with exit 4 before any command, while equal or newer stable versions are admitted. Fleur never upgrades or replaces Bun. Honor the project's exact Fleur pin. Missing pins stop with an explicit action, never latest fallback.
+Install Bun before invocation. The scoped distribution plan reserves `bunx fleur` for projects with the matching local executable installed. The package executable must actually run through Bun without hidden Node; merely using bunx on a Node shebang is insufficient. Each release declares its Bun version floor in package `engines.bun` as `>=X.Y.Z`; the CLI validates that form before comparing and refuses an older, pre-release or unparseable invoking Bun with exit 4 before any command, while equal or newer stable versions are admitted. Fleur never upgrades or replaces Bun. Honor the project's exact Fleur pin. Missing pins stop with an explicit action, never latest fallback.
 
 Require native Intel macOS, Ubuntu 24.04/26.04 amd64 and Debian 13 amd64. Apple Silicon, other ARM64 targets and Arch are deferred under the approved platform amendment and do not block #24 or v1 acceptance. Their full native installation/runtime support remains unqualified; existing exact measured component/readiness records and ARM/Arch tests retain their original limited scope. No additional hardware acquisition or future qualification is required by this release. Future full support needs a separate scope decision and genuine executed evidence. Native architecture detection still distinguishes Rosetta. Reject remote Docker endpoints without altering global context. Publish, for each release and each required target, one version floor tuple covering the operating system release, kernel release, Bun, Docker product version, Engine/CLI, Compose, containerd and runc, derived from the lowest measured readiness row for that target, together with every measured row and its evidence. Machine tool versions equal to or newer than the floor are admitted and reported as admitted above the measured baseline; older, pre-release and unparseable versions refuse, each distinctly. Identity facts match a measured row exactly: operating system family, architecture and Rosetta translation, kernel flavour, Docker product (Desktop or Engine, either admissible where a measured row exists), cgroup driver and version, operating mode and security options. Interim Ubuntu releases above the floor are admitted; hosts without a release identifier refuse. Image digests remain exact release pins. Unknown identity tuples and unqualified installers still refuse.
 
@@ -463,6 +471,8 @@ Doctor separately checks CLI/version, effective endpoint, daemon access, Compose
 Compatibility checks include pin, runtime/contract metadata, selected compiler and migration state. Patch/minor versions preserve contracts within a major; pre-1.0 breaking changes require minor releases and explicit instructions. Upgrades are explicit documented paths with reviewable application diffs and rollback of files/pin on failure. Never apply database migrations during upgrade; changing a version pin does not undo schema changes.
 
 ## Lifecycle and artifacts
+
+The full runtime requires isolation and real database readiness. [Phase 2](ROADMAP.md#scope-changes) adds a distinct UI preview with fixture data. A preview cannot establish full runtime readiness.
 
 One dev instance owns its application supervisor/containers and development PostgreSQL. `dev` is foreground unless `--background`; terminal close stops foreground-owned resources, not a background instance. Repeated invocation reports the existing instance. Multiple project instances are independent. Validate process start identity/ownership rather than trusting PID alone.
 
@@ -480,7 +490,7 @@ Exclude dev inspection HTTP endpoints from production. Health exposes availabili
 
 ## Command and machine-output contract
 
-The following grammar is the target catalog, not an existing CLI. Common options are `--project <dir>`, `--json`, `--timeout <seconds>`, and `--help`. Reject unknown flags/commands with exit 2; do not execute arbitrary shell arguments.
+The following grammar records the baseline. Consult the installed release's help and `docs catalog` for its actual commands. Common options are `--project <dir>`, `--json`, `--timeout <seconds>`, and `--help`. Reject unknown flags/commands with exit 2. Do not execute arbitrary shell arguments.
 
 | Operation | Grammar and essential options |
 | --- | --- |
@@ -569,6 +579,8 @@ After a ten-commit burst all subscribed views show final state within two second
 Correlate server commit and browser observations through test-controlled identifiers and monotonic clocks, documenting clock synchronization/measurement error; do not subtract unrelated wall clocks. Query deadlines include scheduling/queueing and execution. Enforce result cap on encoded UTF-8 public JSON before delivery, not row count alone. Isolate a deliberately slow/oversized query from healthy subscriptions. Measure external retrieval separately against a controlled local fixture, respecting explicit local-service allowance; exclude real provider latency, downloads and Docker startup from these warm database budgets. Report cold startup separately.
 
 ## Foundation pins and implementation sequence
+
+This sequence records the original implementation plan. Use the [roadmap](ROADMAP.md#delivery-order) to select new work. Retain the qualification and acceptance obligations below.
 
 [Verification research](https://github.com/hazeion/fleur/issues/20#issuecomment-6142574451) records exact candidate package versions and inspected entrypoints. They are not a tested lockfile or verified release matrix. [Rendering research](https://github.com/hazeion/fleur/issues/19#issuecomment-6142573353) records the chosen direction and seccomp/broker feasibility obligation.
 

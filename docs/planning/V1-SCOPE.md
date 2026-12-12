@@ -1,10 +1,10 @@
 # Fleur v1: agreed scope
 
-Confirmed through product discovery on October 12, 2026. This is the scope baseline, not the completed build-ready specification.
+This document records the October 2026 baseline. Read the [current roadmap](ROADMAP.md) before planning work. Its [scope changes](ROADMAP.md#scope-changes) supersede the corresponding exclusions below for development of Fleur. Existing projects follow their pinned release.
 
 ## Destination
 
-A build-ready specification for Fleur's first version, including the development, testing, and independent review process used to build Fleur itself.
+The [v1 specification](V1-SPEC.md) completed the original planning milestone. The [roadmap](ROADMAP.md#delivery-order) defines the next deliverable.
 
 ## Product
 
@@ -12,11 +12,13 @@ One invocation prepares an environment where an existing coding agent can quickl
 
 ## Confirmed requirements
 
+These are baseline requirements. For current invocation instructions use the [README](../../README.md). [Phase 1](PHASE-1.md) follows the [scoped package decision](https://github.com/hazeion/fleur/issues/167). An unscoped launcher is for use inside a project with the matching local installation only.
+
 - TypeScript, Bun runtime, Preact, Tailwind, Vite, and development PostgreSQL managed through Docker. Server-default rendering uses interactive client islands. Docker also isolates application execution in production; production PostgreSQL is explicitly configured and separately managed.
 - Required native targets are Intel macOS, Ubuntu 24.04/26.04 amd64 and Debian 13 amd64, under the [approved October 24 platform amendment](https://github.com/hazeion/fleur/issues/5#issuecomment-6385377944). Apple Silicon, other ARM64 targets and Arch are deferred and do not block v1 or #24. Each release must publish its measured OS/runtime matrix as one version floor per required target under the [version floors amendment](https://github.com/hazeion/fleur/issues/124): machine tool versions at or above the floor are admitted, identity facts stay exact, and the measured rows remain as evidence. Existing ARM/Arch tests and scoped evidence remain useful coverage, without establishing full release support. Safety, isolation, cleanup, repeat and deadline requirements remain unchanged for required targets.
 - Consistent client/, server/, and shared/ layout.
 - Fleur application and database APIs with inferred types and runtime validation. Type safety is a core requirement.
-- Application agents use approved dependencies and Tailwind only. Additional packages may be suggested, never independently installed. Enforce dependencies, imports, and styling in development, verification, and builds.
+- In the baseline, application agents use approved dependencies and Tailwind only. Phase 4 expands the allowed surface to project-approved packages and local CSS. Enforce the applicable release's rules in development, verification and builds.
 - The v1 application dependency set is fixed. Tailwind's documented patterns, including inline styles and CSS variables, are allowed; application-authored and external stylesheets are rejected. CDN presentation assets are allowed; external JavaScript is rejected.
 - Server functions and components are the default. Client components handle interaction and local UI state; application data retrieval and delivery use Fleur server operations. Direct browser data requests are rejected.
 - Separate Fleur server retrieval operations can obtain external API data through a Fleur-owned capability with declared destinations, server-only credentials, timeouts, response-size limits, and runtime response validation. Network retrieval stays outside atomic database mutations. Applications explicitly handle retrieval failures.
@@ -27,7 +29,7 @@ One invocation prepares an environment where an existing coding agent can quickl
 - Generated AGENTS.md and CLAUDE.md describing the application surface, layout, and workflow.
 - Bun at or above the release floor must be installed before invoking Fleur. First invocation checks compatibility and Docker readiness and offers authorized Docker setup. An agent can initiate explicit setup within human-granted permissions. Setup reports required human actions and can resume.
 - fleur build produces the production application; fleur start serves it through Bun against configured PostgreSQL.
-- `bunx fleur` is the entry point. Node/npm and a Node-based bootstrap are not required. The launcher is temporary; generated projects pin an exact Fleur version.
+- The original unscoped entry point has been superseded outside projects. Node/npm and a Node-based bootstrap are not required. The launcher is temporary. Generated projects pin an exact Fleur version.
 
 ## Proof application
 
@@ -43,19 +45,21 @@ The workout application lives in its own private repository, `hazeion/fleur-work
 
 ## Building Fleur
 
-Use TDD by default for meaningful testable behavior, with mandatory test-first work for critical contracts and regressions. Use Bun tests, real disposable PostgreSQL integration, Playwright browser checks, compiler type fixtures, oxlint plus remaining ESLint checks, and production-build verification. Separate reviewer agents challenge substantial changes, and automated checks run on pull requests. Tool pins and executable compatibility remain under research. The customized [Fleur TDD skill](../../.agents/skills/fleur-tdd/SKILL.md) is the planning reference for generated application guidance.
+Use TDD by default for meaningful testable behavior, with mandatory test-first work for critical contracts and regressions. Use Bun tests, real disposable PostgreSQL integration, Playwright browser checks, compiler type fixtures, oxlint plus remaining ESLint checks, and production-build verification. Separate reviewer agents challenge substantial changes, and automated checks run on pull requests. See [CI scope and verification](../ci.md) and the [Fleur TDD skill](../../.agents/skills/fleur-tdd/SKILL.md).
 
 ## Outside v1
 
-Authentication, hosted deployment and hosting accounts, coding-agent launch/orchestration, Windows support, arbitrary application packages, application-authored stylesheets, external integration effects beyond approved data retrieval, and workout coaching, timers, analytics, social features, or integrations.
+The original release excluded authentication, hosted deployment, local stylesheets, project-specific dependencies and external writes. These are now [planned product capabilities](ROADMAP.md#scope-changes). The original limits on database expressions and the Docker requirement for UI preview are also being revised.
 
-## Decisions still needed
+The roadmap leaves arbitrary package installation, automatic hosting account creation, coding-agent orchestration, Windows support and workout-specific coaching, timers, analytics, social features and integrations outside the agreed scope.
 
-The [approved specification](V1-SPEC.md) assembles approved behavior, command grammar, API reference families, failure handling, acceptance gates and implementation order. [Rendering research](https://github.com/hazeion/fleur/issues/19#issuecomment-6142573353) and [verification research](https://github.com/hazeion/fleur/issues/20#issuecomment-6142574451) record the selected direction and candidate pins. Mandatory initial compatibility experiments must establish actual tested versions and isolation before dependent implementation; documentation research is not executed support. Final human specification review is complete; implementation still requires separate authorization.
+## Baseline and follow-up decisions
+
+The [approved specification](V1-SPEC.md) supplies the baseline technical contracts and acceptance gates. [Rendering research](https://github.com/hazeion/fleur/issues/19#issuecomment-6142573353) and [verification research](https://github.com/hazeion/fleur/issues/20#issuecomment-6142574451) record the selected direction and candidate pins. Use the [roadmap](ROADMAP.md) for priorities and applicable amendments. Only executed compatibility evidence establishes support.
 
 ## Approved decision references
 
-The [application-surface resolution](https://github.com/hazeion/fleur/issues/6#issuecomment-6140495358) revises the earlier client-only component model and blanket external-network restriction in #4. Server-default components and separate validated external retrieval are required; concrete rendering and capability enforcement still need resolution.
+The [application-surface resolution](https://github.com/hazeion/fleur/issues/6#issuecomment-6140495358) revises the earlier client-only component model and blanket external-network restriction in #4. Server-default components and separate validated external retrieval remain the baseline.
 
 Migration, seed, and reset guarantees are recorded in [the approved migration resolution](https://github.com/hazeion/fleur/issues/7#issuecomment-6140996588). They require reviewed transactional migrations, verified backups, explicit destructive approval, drift checks, atomic seeds, and separate development/test identities.
 

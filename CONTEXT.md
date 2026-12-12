@@ -2,6 +2,8 @@
 
 Fleur provides a consistent application environment and development tools for coding agents building full-stack browser applications.
 
+Use the [roadmap](docs/planning/ROADMAP.md) for current product scope and sequence. These terms distinguish work on Fleur from work inside a generated project.
+
 ## Language
 
 **Fleur application**:
@@ -10,11 +12,14 @@ A full-stack browser application authored within Fleur's supported application s
 **Application agent**:
 An existing coding agent that uses Fleur to develop a Fleur application.
 
+**Fleur contributor**:
+A person or coding agent developing Fleur itself, including its runtime, tooling and supported application surface.
+
 **Fleur command**:
 A named development operation supplied by Fleur for consistent use by humans and application agents.
 
 **Approved application surface**:
-The application APIs, dependencies, and styling capabilities supplied and supported by Fleur. Additional packages are suggestions for human consideration rather than agent-authorized additions.
+The application APIs, dependencies and styling capabilities a project's pinned Fleur release admits. A Fleur contributor can extend this surface. An application agent can use only capabilities supported by the installed release and authorized for the project.
 
 **Fleur query**:
 A named application operation with validated input and output that can read application data but cannot write it.
@@ -41,7 +46,7 @@ The PostgreSQL role, provisioned by Fleur in its development cluster, under whic
 A human authorization for a named prerequisite setup action and installation method, valid once or remembered for one OS user on one machine. It grants no authority to application handlers.
 
 **Machine tool**:
-Software the developer supplies on their own machine and Fleur only checks: Bun, Docker components, the operating system release and kernel. Fleur never installs, upgrades or embeds a machine tool.
+Host software subject to a version floor, including Bun, Docker components, the operating system release and kernel. The developer supplies these tools. Only qualified Docker setup actions can assist installation under matching human grants. Fleur never upgrades or embeds machine tools.
 
 **Release pin**:
 An exact, immutable version or digest that a Fleur release owns and ships: container image digests, lockfiles, the application dependency set and the Fleur version a generated project records. Release pins are not machine tool requirements.

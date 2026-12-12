@@ -5,7 +5,7 @@ description: Develop testable Fleur application behavior through requirements-ba
 
 # Fleur test-driven development
 
-This is the planning reference for the skill generated into Fleur applications. Fleur commands are specified contracts, not installed tools in this planning repository. Do not implement a runtime merely because this skill exists.
+This is the reference for the skill generated into Fleur applications. When developing Fleur itself, start with the repository's AGENTS.md and docs/planning/ROADMAP.md. Apply the active phase criteria and preserve unchanged contracts. When testing a generated application, use the commands and features its pinned release supports.
 
 Read the project's AGENTS.md or CLAUDE.md and pinned-version Fleur documentation. Identify configured test suites, browser base URL, database isolation, and selected compiler before running commands. Use documented Fleur options for targeted tests; do not invent CLI flags or install missing tools independently.
 
@@ -24,7 +24,7 @@ TDD is the default for meaningful testable behavior changes and mandatory for cr
 - Use Playwright's auto-waiting actions and web-first assertions. Do not add fixed sleeps or immediate visibility assertions as synchronization. Observe the required state or use controlled clocks/network fixtures.
 - Test user-visible behavior, including loading, failure, stale, refresh, maintenance, and unknown-mutation states where relevant. Separate browser contexts for independent views; never share mutable state across unrelated tests.
 - Explicitly type reusable Page, Locator, and Frame helpers. Keep strict TypeScript checks and do not bypass them with `any` or unchecked casts.
-- Use controlled external API fixtures, including failures and limits. Do not substitute mocked PostgreSQL for database integration. Authentication scenarios are outside Fleur v1.
+- Use controlled external API fixtures, including failures and limits. Do not substitute mocked PostgreSQL for database integration. When implementing authentication, cover unauthenticated access and isolation between users across reads, writes and live updates.
 
 ## Server, database, and types
 

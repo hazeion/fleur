@@ -48,3 +48,9 @@ An exact, immutable version or digest that a Fleur release owns and ships: conta
 
 **Version floor**:
 The lowest version of a machine tool a Fleur release admits. The floor is the version the release was measured with; equal or newer versions are admitted, older versions refuse.
+
+**Fleur package**:
+The published package `@hazeion/fleur` that supplies the `fleur` command and the approved application imports under the `fleur/` specifier.
+
+**Handoff**:
+The structured part of a Fleur result that names the one action only a human can take and the command the agent resumes with.

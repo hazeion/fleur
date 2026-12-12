@@ -1,10 +1,18 @@
 # Phase 1 — Reliable first run and recovery
 
-[Roadmap](ROADMAP.md) · Active
+[Roadmap](ROADMAP.md) · [Phase 1 map](https://github.com/hazeion/fleur/issues/189) · Active
 
 A new user with the required machine tools should reach a working page through one documented command, make a visible change, verify it and restart without losing data. An application agent must be able to follow the same path noninteractively, pausing only for an action requiring a person.
 
-## First task — prove the packed starter
+## Next session
+
+Resume the [onboarding amendment](https://github.com/hazeion/fleur/issues/171) under the [turnkey install map](https://github.com/hazeion/fleur/issues/160). Discuss [controller image and package acquisition](https://github.com/hazeion/fleur/issues/183) next. Include the Ubuntu package download in the decision. CI pre-pulls alone cannot cover it. The [remaining handoffs and Intel placement](https://github.com/hazeion/fleur/issues/194) need a separate human session. Both block amendment approval.
+
+Review [draft PR #185](https://github.com/hazeion/fleur/pull/185) together with the roadmap. Keep it in draft pending human approval. After approval, record the resolution and use [the backlog brief](https://github.com/hazeion/fleur/issues/172) to write and link the implementation issues. This planning step precedes the first implementation task below.
+
+Independently track [continuation refusal](https://github.com/hazeion/fleur/issues/187), [licensing](https://github.com/hazeion/fleur/issues/195) and [tagged-commit evidence, private proofs and package integrity](https://github.com/hazeion/fleur/issues/196). Apply blockers only to the work they affect. The [issue workflow](../agents/issue-tracker.md) describes claiming, resolving and recording evidence.
+
+## First implementation task — prove the packed starter
 
 Start with a failing consumer test. Use [the generated-project verifier](../../scripts/verify-generated-project.ts) and [the packed workout proof](../../scripts/verify-workout.ts) as references. The latter adds a tarball and edits the manifest in its fixture. A public quickstart must work without those repairs.
 
@@ -26,11 +34,13 @@ Start with [template metadata](../../src/project/template/package.json.txt), [cr
 | Reload and recovery | Cover in-place edits, atomic saves, invalid then corrected source and stop during reload. Preserve the last valid generation and identify stale output. Reproduce [interrupted image and database creation](https://github.com/hazeion/fleur/issues/186) separately. Clean up confirmed owned failures and provide a verified recovery operation for uncertain outcomes. Never tell a user to delete private state. |
 | Distribution and release proof | Test the README quickstart and generated guidance against the exact candidate. Reconcile the [release process](https://github.com/hazeion/fleur/issues/170) with required summaries on the tagged commit, private proof access and package licensing. [Apple Silicon is required and listed first among Macs](https://github.com/hazeion/fleur/issues/166). Gate admission on [two native attempts and independent review](https://github.com/hazeion/fleur/issues/180). Keep every existing platform obligation and require native evidence before claiming support. |
 
-## Decisions to carry forward
+## First-run decision
 
-The agreed outcome is one path to a running app. A possible spelling after publication is `bunx @hazeion/fleur new notes --start`. This is a proposal. The [optional guide decision](https://github.com/hazeion/fleur/issues/169) stops before installing dependencies. A guide that stops there cannot by itself meet the outcome. Settle the opt-in start and resume behavior alongside [the onboarding amendment](https://github.com/hazeion/fleur/issues/171). Keep human grant creation separate from agent execution.
+The [approved opt-in path](https://github.com/hazeion/fleur/issues/193#issuecomment-7641853054) after publication is `bunx @hazeion/fleur new notes --start`. Plain `new` and `init` remain creation-only. The [optional guide](https://github.com/hazeion/fleur/issues/169) stops before installation. Both people and agents use a separate interactive human `setup` when a grant is missing, then retry the original command. Require verified ownership and unchanged installation inputs before resuming. Preserve edits and data.
 
-The draft also touches the original v1 scope, specification and glossary. Preserve the roadmap precedence and changed scope when reconciling that draft. Its merge, registry publication and any paid qualification remain separate actions.
+Return the URL, first editable file and stop command only after verified background readiness. A repeat reports the same running instance. For a completed project stopped later, direct the caller to local `dev`. No released behavior is implied.
+
+The draft amendment also touches the original v1 scope, specification and glossary. Preserve the roadmap precedence and changed scope when reconciling that draft. Its merge, registry publication and any paid qualification remain separate actions.
 
 ## Reproduction notes
 

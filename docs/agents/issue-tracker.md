@@ -4,6 +4,12 @@ The [roadmap](../planning/ROADMAP.md) governs product scope and phase order. Git
 
 Before creating work, check the active phase plan and existing issues. Reuse a matching issue and link it from the plan. An older map's exclusions apply to its original scope. If a new decision changes that scope, link the replacement decision and update the affected plan and specification. Preserve the original discussion. Record any remaining open choice separately from the work that can proceed.
 
+## Phase workflow
+
+Start at the [phase maps](../planning/ROADMAP.md#delivery-order). Follow native sub-issues in order, including nested maps. Keep existing parentage when a map already owns the work. A map records a phase outcome or a smaller planning milestone. Link the two explicitly and verify the phase checklist before advancing.
+
+Use native dependencies for prerequisites, including the preceding phase on opening tasks. A blocked parent does not automatically block each child. Keep separate human choices on separate tickets and resolve at most one in a live Wayfinder session. Link the resolution comment from the map, update the affected plan and leave the next open question visible. Use `ready-for-agent` for build-ready work with settled contracts.
+
 ## Wayfinding operations
 
 - Map: one issue per Wayfinder effort labelled wayfinder:map with Destination, Notes, Decisions so far, Not yet specified, and Out of scope.

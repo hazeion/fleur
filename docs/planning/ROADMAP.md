@@ -1,6 +1,6 @@
 # Fleur roadmap
 
-**Current work — [Phase 1, reliable first run and recovery](PHASE-1.md).** Start with the packed-project test in that plan. The four phases and the changes to product scope below reflect the maintainer's direction on December 11, 2026.
+**Current work — [Phase 1, reliable first run and recovery](PHASE-1.md).** Use the [Phase 1 map](https://github.com/hazeion/fleur/issues/189) to find the next decision. Start implementation with the packed-project test in that plan. The four phases and the changes to product scope below reflect the maintainer's direction on December 11, 2026.
 
 Fleur should let a developer create a working full-stack app, hand it to an existing coding agent and verify the agent's changes quickly. Judge progress by what a new user can accomplish with the distributed package.
 
@@ -22,10 +22,12 @@ For example, an agent implementing approved CSS module support may change the co
 
 | Phase | Status and outcome | Evidence to finish |
 | --- | --- | --- |
-| 1. Reliable setup and recovery | **Active.** One documented path to a running starter. Fix distribution, diagnostics, readiness, reload correctness and shutdown. | A clean consumer creates, edits, tests, stops, restarts and builds the app. Interrupted work recovers with data intact. See the [Phase 1 checklist](PHASE-1.md#completion-checklist). |
-| 2. Fast iteration | Planned. Measure each stage from save to browser paint. Reuse unchanged client and worker outputs, avoid redundant image preparation and offer focused verification. Add a lightweight UI preview. | Measure cold and warm runs separately. Show that compatible edits retain drafts and that focused checks report exactly what ran. Keep full verification. |
-| 3. Effective application agents | Planned. Make project explanation describe actual routes, operations, tables and blockers. Ship editable feature generators, concise guidance, runnable examples and managed disposable database and browser fixtures. | An agent with only the generated project adds a required field and filter, handles invalid input, tests the migration and proves persistence and two-view updates. Record elapsed time, prompts and manual repairs. |
-| 4. General-purpose applications | Planned. Expand the application surface and ship a documented deployment path. | Demonstrate the capabilities below in a real app. Exercise a clean production start, migration, health check, failed rollout, recovery and two-user authorization. |
+| [1. Reliable setup and recovery](https://github.com/hazeion/fleur/issues/189) | **Active.** One documented path to a running starter. Fix distribution, diagnostics, readiness, reload correctness and shutdown. | A clean consumer creates, edits, tests, stops, restarts and builds the app. Interrupted work recovers with data intact. See the [Phase 1 checklist](PHASE-1.md#completion-checklist). |
+| [2. Fast iteration](https://github.com/hazeion/fleur/issues/190) | Planned. Measure each stage from save to browser paint. Reuse unchanged client and worker outputs, avoid redundant image preparation and offer focused verification. Add a lightweight UI preview. | Measure cold and warm runs separately. Show that compatible edits retain drafts and that focused checks report exactly what ran. Keep full verification. |
+| [3. Effective application agents](https://github.com/hazeion/fleur/issues/191) | Planned. Make project explanation describe actual routes, operations, tables and blockers. Ship editable feature generators, concise guidance, runnable examples and managed disposable database and browser fixtures. | An agent with only the generated project adds a required field and filter, handles invalid input, tests the migration and proves persistence and two-view updates. Record elapsed time, prompts and manual repairs. |
+| [4. General-purpose applications](https://github.com/hazeion/fleur/issues/192) | Planned. Expand the application surface and ship a documented deployment path. | Demonstrate the capabilities below in a real app. Exercise a clean production start, migration, health check, failed rollout, recovery and two-user authorization. |
+
+Each phase links to its Wayfinder map. The next map and its opening tasks depend on completion of the preceding phase. Follow native sub-issues for work order and blockers. The [turnkey install map](https://github.com/hazeion/fleur/issues/160) remains the Phase 1 onboarding workstream. Its planning milestone alone does not complete Phase 1.
 
 Proposed Phase 2 targets on a documented warm machine are p95 below two seconds for text or styling changes, five seconds for server handler changes and ten seconds for focused checks. Establish a baseline before adopting budgets. Existing runtime latency and correctness gates continue independently.
 
